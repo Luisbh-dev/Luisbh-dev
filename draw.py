@@ -162,10 +162,18 @@ def day_str(d):
 
 
 # --------------------------------------------------------------------------- data
-QUERY = """query($login:String!){user(login:$login){
-contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
-repositories(first:50,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,orderBy:{field:PUSHED_AT,direction:DESC}){
-nodes{name pushedAt stargazerCount isArchived licenseInfo{spdxId}}}}}"""
+# Projects that live in their own organization rather than under LOGIN.
+ORG_REPOS = ["eldmark-game/Eldmark"]
+REPO_FIELDS = "name pushedAt stargazerCount isArchived isPrivate licenseInfo{spdxId}"
+QUERY = (
+    "query($login:String!){user(login:$login){"
+    "contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}"
+    "repositories(first:50,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,orderBy:{field:PUSHED_AT,direction:DESC}){"
+    f"nodes{{{REPO_FIELDS}}}}}}}"
+    + "".join(f'r{i}:repository(owner:"{o}",name:"{n}"){{{REPO_FIELDS}}}'
+              for i, (o, n) in enumerate(s.split("/") for s in ORG_REPOS))
+    + "}"
+)
 
 
 def token():
@@ -186,15 +194,22 @@ def fetch():
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         out = json.load(r)
-    if out.get("errors"):
-        sys.exit(f"GraphQL error: {out['errors']}")
-    user = out["data"]["user"]
+    user = (out.get("data") or {}).get("user")
+    if not user:
+        sys.exit(f"GraphQL error: {out.get('errors')}")
+    for err in out.get("errors", []):  # e.g. an org repo that moved: draw the rest anyway
+        print("warning:", err.get("message"))
     cal = user["contributionsCollection"]["contributionCalendar"]
     days = [(dt.date.fromisoformat(d["date"]), d["contributionCount"])
             for w in cal["weeks"] for d in w["contributionDays"]]
-    repos = {r["name"]: r for r in user["repositories"]["nodes"]}
-    latest = next((r["name"] for r in user["repositories"]["nodes"]
-                   if r["name"].lower() != LOGIN.lower() and not r["isArchived"]), None)
+    repos = {f"{LOGIN}/{r['name']}": r for r in user["repositories"]["nodes"]}
+    for i, full in enumerate(ORG_REPOS):
+        r = out["data"].get(f"r{i}")
+        if r and not r["isPrivate"]:
+            repos[full] = r
+    candidates = [r for full, r in repos.items()
+                  if full.lower() != f"{LOGIN}/{LOGIN}".lower() and not r["isArchived"]]
+    latest = max(candidates, key=lambda r: r["pushedAt"])["name"] if candidates else None
     return {"total": cal["totalContributions"], "days": days, "repos": repos, "latest": latest}
 
 
@@ -440,7 +455,7 @@ def project(file, data, repo, accent, eyebrow, title, title2, desc, meta, link, 
     for i, line in enumerate(wrap(desc, 500, 20)):
         b.append(f'<text x="48" y="{186 + i * 29}" class="a up" font-size="20" fill="{C["muted"]}" style="animation-delay:.16s">{esc(line)}</text>')
     b.append(f'<text x="48" y="300" class="j up" font-size="14" fill="{C["dim"]}" style="animation-delay:.22s">{esc(meta)}</text>')
-    r = data["repos"].get(repo)
+    r = data["repos"].get(repo if "/" in repo else f"{LOGIN}/{repo}")
     if r:
         facts = [fmt(r["stargazerCount"])] if r["stargazerCount"] else []
         if r["licenseInfo"] and r["licenseInfo"]["spdxId"] not in (None, "NOASSERTION"):
@@ -530,7 +545,7 @@ def main():
         "shellmind.jpg", "ShellMind · web-02",
     )
     project(
-        "eldmark.svg", data, "Eldmark", C["gold"], "OPEN SOURCE · GODOT 4 · PRE-ALPHA", "Eldmark", "",
+        "eldmark.svg", data, "eldmark-game/Eldmark", C["gold"], "OPEN SOURCE · GODOT 4 · PRE-ALPHA", "Eldmark", "",
         "An open-source 3D medieval-fantasy MMORPG: three realms at war over forts and castles, "
         "with action combat and no target lock.",
         "gdscript · go · postgresql",

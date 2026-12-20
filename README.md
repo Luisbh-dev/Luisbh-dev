@@ -12,7 +12,7 @@
 <img src="img/terminal.svg" width="100%" alt="whoami, what I'm shipping and what I'm doing now">
 
 <a href="https://github.com/Luisbh-dev/shellmind"><img src="img/shellmind.svg" width="100%" alt="ShellMind: the self-hosted workspace for sysadmins and DevOps, with SSH terminals, files, fleet health and an AI assistant that works from real evidence"></a>
-<a href="https://github.com/Luisbh-dev/Eldmark"><img src="img/eldmark.svg" width="100%" alt="Eldmark: an open-source 3D medieval-fantasy MMORPG built with Godot 4"></a>
+<a href="https://github.com/eldmark-game/Eldmark"><img src="img/eldmark.svg" width="100%" alt="Eldmark: an open-source 3D medieval-fantasy MMORPG built with Godot 4"></a>
 <a href="https://github.com/Luisbh-dev/kervyn-easy-training"><img src="img/kervyn.svg" width="100%" alt="Kervyn Easy Training: fine-tune Hugging Face models on your own data without writing code"></a>
 
 <p>
