@@ -30,7 +30,7 @@ IMG = os.path.join(ROOT, "img")
 C = {
     "bg": "#0c0e0a", "dot": "#1c2117", "line": "#252b1f", "tile": "#13170f", "tile_line": "#2b3225",
     "text": "#eef3e4", "muted": "#a8b19b", "dim": "#6c7562",
-    "lime": "#c8f53c", "green": "#3ddc84", "gold": "#ffd23f", "ink": "#0c0e0a",
+    "lime": "#c8f53c", "green": "#3ddc84", "gold": "#ffd23f", "mint": "#5ee8c5", "ink": "#0c0e0a",
 }
 HEAT = ["#171c13", "#2a3a17", "#46691a", "#7ba81f", "#c8f53c"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -402,7 +402,8 @@ def terminal():
         ("whoami", [[("luisbh · devops tooling · applied AI · online worlds", C["text"])],
                     [("I build whole products, from the server to the pixels.", C["muted"])]]),
         ("ls ~/shipping", [[("shellmind/", C["green"]), ("   ", C["text"]), ("eldmark/", C["gold"]),
-                            ("   ", C["text"]), ("kervyn-easy-training/", C["lime"])]]),
+                            ("   ", C["text"]), ("kervyn-easy-training/", C["lime"]),
+                            ("   ", C["text"]), ("maxwell/", C["mint"])]]),
         ("cat stack.txt", [[("typescript · python · go · rust · gdscript", C["text"])]]),
         ("cat now.txt", [[("teaching an MMORPG server to forgive your ping", C["text"])]]),
     ]
@@ -563,6 +564,16 @@ def main():
         [("Model", "Kervyn or any on HF"), ("Data", "files, datasets, repos"), ("Training", "LoRA, QLoRA or full"),
          ("Where", "local, server, rented"), ("Review", "loss and evaluation")],
         "kervyn.jpg", "Kervyn Easy Training",
+    )
+    project(
+        "maxwell.svg", data, "maxwell-godot", C["mint"], "GODOT ADDON · EARLY RELEASE", "Maxwell", "",
+        "An AI agent docked in the Godot editor: ask in plain language and it edits your scripts, "
+        "builds scenes and runs the game for you to try.",
+        "gdscript · minimax m4 · deepseek · no dependencies",
+        "Luisbh-dev/maxwell-godot",
+        [("Scripts", "reads, edits, checks"), ("Scenes", "nodes, signals, undo"), ("Run", "plays and reads errors"),
+         ("Sight", "looks at the render"), ("Control", "allow or reject edits")],
+        "maxwell.jpg", "Maxwell · Godot 4.7",
     )
     experiment("x-whiteboard.svg", C["lime"], "EDTECH · TYPESCRIPT", "Whiteboard Teacher AI",
                "An infinite whiteboard for math and physics, with a Gemini tutor that guides you step by step.",

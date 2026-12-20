@@ -14,6 +14,7 @@
 <a href="https://github.com/Luisbh-dev/shellmind"><img src="img/shellmind.svg" width="100%" alt="ShellMind: the self-hosted workspace for sysadmins and DevOps, with SSH terminals, files, fleet health and an AI assistant that works from real evidence"></a>
 <a href="https://github.com/eldmark-game/Eldmark"><img src="img/eldmark.svg" width="100%" alt="Eldmark: an open-source 3D medieval-fantasy MMORPG built with Godot 4"></a>
 <a href="https://github.com/Luisbh-dev/kervyn-easy-training"><img src="img/kervyn.svg" width="100%" alt="Kervyn Easy Training: fine-tune Hugging Face models on your own data without writing code"></a>
+<a href="https://github.com/Luisbh-dev/maxwell-godot"><img src="img/maxwell.svg" width="100%" alt="Maxwell: an AI agent docked in the Godot editor that edits scripts, builds scenes and runs the game, powered by MiniMax M4 and DeepSeek"></a>
 
 <p>
   <a href="https://github.com/Luisbh-dev/whiteboard-teacher-ai"><img src="img/x-whiteboard.svg" width="49%" alt="Whiteboard Teacher AI"></a>
